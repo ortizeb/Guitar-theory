@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Theory Master 24 Frets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Guitar Theory Master 🎸</h1>
+        
+        <div class="card">
+            <h3>Notificaciones de Práctica</h3>
+            <p>Recibe una escala aleatoria, sus notas y su fórmula cada cierto tiempo.</p>
+            <div class="flex">
+                <input type="number" id="intervalo" placeholder="Minutos" min="1">
+                <button onclick="iniciarNotificaciones()">Activar Avisos</button>
+                <button onclick="detenerNotificaciones()" class="btn-alt">Detener</button>
+            </div>
+            <p id="status-noti" style="font-size: 0.8rem; color: #aaa;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Explorador de Escalas (24 Trastes)</h3>
+            <div class="flex">
+                <select id="select-raiz"></select>
+                <select id="select-escala"></select>
+                <button onclick="actualizarMastil()">Ver Escala</button>
+            </div>
+            <div class="fretboard-wrapper">
+                <div id="fretboard" class="fretboard"></div>
+            </div>
+            <div id="info-escala" class="info-box">
+                <p id="notas-escala-display">Selecciona una escala para ver sus notas.</p>
+                <p id="formula-escala-display" style="color: #f1c40f;"></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Desafío de Notas e Intervalos</h3>
+            <div id="quiz-area">
+                <p id="pregunta-texto" style="font-size: 1.2rem; margin-bottom: 15px;">Haz clic en "Nuevo Juego" para empezar.</p>
+                <div class="flex">
+                    <input type="text" id="respuesta-quiz" placeholder="Ej: Do# o C#">
+                    <button onclick="verificarQuiz()">Enviar Respuesta</button>
+                </div>
+                <p>Puntaje: <span id="puntos" style="font-weight: bold; color: #2ecc71;">0</span></p>
+                <button onclick="nuevoQuiz()" class="btn-alt">Nuevo Juego / Saltar</button>
+            </div>
+            <div style="margin-top: 10px; font-size: 0.8rem; color: #888;">
+                * Instrucciones: Escribe la nota usando cifrado americano (C, C#, Db) o latino (Do, Re).
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
